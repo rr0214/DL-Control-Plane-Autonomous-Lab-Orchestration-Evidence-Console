@@ -58,21 +58,24 @@ export default function ArchitectureTab() {
 
   useEffect(() => {
     apiFetch(`/api/health`, { cache: "no-store" })
-      .then((r) => r.json())
-      .then((b: { mcp_mode?: string }) => setMcpMode(b.mcp_mode ?? null))
-      .catch(() => setMcpMode(null));
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b: { mcp_mode?: string } | null) => setMcpMode(b?.mcp_mode ?? ""))
+      .catch(() => setMcpMode(""));
     apiFetch(`/api/loop`, { cache: "no-store" })
-      .then((r) => r.json())
-      .then((b: { steps: LoopStep[] }) => setSteps(b.steps))
+      .then((r) => (r.ok ? r.json() : null)) // a visitor without the password gets a 401: show no table, do not crash
+      .then((b: { steps?: LoopStep[] } | null) => setSteps(Array.isArray(b?.steps) ? b!.steps! : []))
       .catch(() => setSteps([]));
   }, []);
 
+  const hasSteps = STEPS.length > 0;
   const mcpText =
     mcpMode === "fastmcp"
       ? "Active right now (FastMCP session)."
       : mcpMode === "direct"
         ? "Active right now (direct fallback: the same functions called without the MCP session)."
-        : "Checking...";
+        : mcpMode === ""
+          ? "Shown after you sign in."
+          : "Checking...";
 
   return (
     <div className="space-y-4">
@@ -80,6 +83,11 @@ export default function ArchitectureTab() {
         <span className="font-medium text-ink-900">MCP tool gateway in this build:</span> {mcpText}
       </p>
       <Collapsible title="Step details, read from the backend">
+        {!hasSteps && (
+          <p className="mt-2 text-sm text-ink-600">The live step details load after you sign in with the shared password.</p>
+        )}
+        {hasSteps && (
+        <>
         {/* Wide screens: a table. */}
         <div className="mt-4 hidden overflow-hidden rounded-lg ring-1 ring-ink-200 md:block">
           <table className="w-full text-left text-sm">
@@ -128,6 +136,8 @@ export default function ArchitectureTab() {
             </li>
           ))}
         </ul>
+        </>
+        )}
 
         <p className="mt-3 text-xs text-ink-500">
           LLM is a language model, ML is a numeric model, code is plain deterministic code, person is a human decision. Mock means a stand-in with demo values. Simulated means the readings are generated, not measured. The gate, the
