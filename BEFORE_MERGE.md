@@ -1,4 +1,4 @@
-# Before merging (radical-ui or scientist-app-v2 into deploy)
+# Before merging (the UI branch or scientist-app-v2 into deploy)
 
 Work through this list in order. Merge only after the owner approves, as one merge, with the exact steps written down
 first.
@@ -21,8 +21,8 @@ first.
    sets `PHOENIX_ENABLE_AUTH=true`. Still to do in the dashboard: `PHOENIX_SECRET`,
    `PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD` (until set, the admin password is the default `admin`), and
    `PHOENIX_API_KEY` on `sdl-api-rr` so traces are accepted. The local Phoenix (start.sh) is open.
-5. **Real Radical logo and brand assets.** The header uses a text wordmark ("Radical"); no logo is drawn or copied.
-   The history lines name R. Riggs as an example scientist (example data, not a real account).
+5. **Branding.** The header uses a neutral text wordmark ("Autonomous Lab"); no logo is drawn or copied.
+   The history lines name Dr. A. Chen as an example scientist (example data, not a real account).
 6. **Lab check rules**, including the 5% near-limit margin (`frontend/lib/labCheck.ts`, `LAB_LIMITS`).
 7. **The prototype banner** is on (`SHOW_PROTOTYPE_BANNER` in `frontend/lib/settings.ts`). Decide whether it stays on
    for the hosted demo.

@@ -56,7 +56,7 @@ export default function PasswordGate({ children }: { children: React.ReactNode }
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-sm items-center px-4 py-8">
       <form onSubmit={submit} className="w-full rounded-xl bg-surface p-6 shadow-sm ring-1 ring-ink-200">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-700">Radical</div>
+        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-700">Autonomous Lab</div>
         <h1 className="mt-1 text-lg font-semibold text-ink-900">SDL Control Plane</h1>
         <p className="mt-1 text-sm text-ink-600">Scientist console. Enter the shared password you were given.</p>
         <label htmlFor="access-password" className="mt-4 block text-sm font-medium text-ink-700">

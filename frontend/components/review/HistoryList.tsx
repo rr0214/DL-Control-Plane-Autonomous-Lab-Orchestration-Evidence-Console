@@ -1,7 +1,7 @@
 import { formatDateTime } from "@/lib/format";
 import { HistoryLine, STATUS_LABEL } from "@/lib/store";
 
-// Every decision leaves a line: "Needs review to Accepted by R. Riggs", with the time.
+// Every decision leaves a line: "Needs review to Accepted by Dr. A. Chen", with the time.
 export default function HistoryList({ lines }: { lines: HistoryLine[] }) {
   return (
     <section className="mt-5 border-t border-ink-200 pt-4">

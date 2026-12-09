@@ -5,6 +5,8 @@ the Claude agents are real, and every run is traced. The optimizer, the predicti
 simulated stand-ins that a real model or instrument can replace. The screens use example data, and each item is tagged
 LIVE (from the API) or EXAMPLE.
 
+An independent portfolio project based on public research on autonomous labs.
+
 **AI reads and explains, math predicts, code enforces, people approve.**
 
 ## What it does

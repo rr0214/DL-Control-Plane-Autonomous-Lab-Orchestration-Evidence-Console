@@ -15,8 +15,8 @@ export default function AppHeader({ tabs = true }: { tabs?: boolean }) {
     <header className="mb-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          {/* Text wordmark. The real Radical logo is an open decision, so it is not used here. */}
-          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-ink-900">Radical</span>
+          {/* Text wordmark. No logo is used. */}
+          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-ink-900">Autonomous Lab</span>
           <span aria-hidden className="text-ink-300">/</span>
           <h1 className="text-lg font-semibold tracking-tight text-ink-900">SDL Control Plane</h1>
           <span className="rounded-full bg-ink-900 px-2 py-0.5 text-xs font-medium text-surface">Internal</span>
