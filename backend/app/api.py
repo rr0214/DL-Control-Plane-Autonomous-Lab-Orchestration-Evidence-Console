@@ -291,6 +291,8 @@ def create_app(orchestrator: CampaignOrchestrator | None = None) -> FastAPI:
         x_role: str = Header(default="Scientist (PI)"),
     ) -> dict:
         """Clears plans, samples, and checkpoints for one campaign. Seed runs and campaigns are kept."""
+        if config.demo_reset_disabled():
+            raise HTTPException(403, "Resetting the demo is turned off on this hosted copy")
         if campaign_id not in KNOWN_CAMPAIGNS:
             raise HTTPException(404, f"Unknown campaign {campaign_id}")
         role = next((r for r in seed_camp014.RBAC["roles"] if r["role"] == x_role), None)

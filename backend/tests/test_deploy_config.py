@@ -168,3 +168,12 @@ def test_the_count_is_per_utc_day(tmp_path):
         assert db.take_run(conn, 1, day="2026-11-21") == (True, 1)
     finally:
         conn.close()
+
+
+def test_reset_demo_can_be_turned_off_for_a_public_copy(monkeypatch, tmp_path):
+    client = _plan_client(monkeypatch, tmp_path, None)
+    monkeypatch.setenv("SDL_DISABLE_DEMO_RESET", "1")
+    blocked = client.post("/api/demo/reset", headers={"X-Role": "Scientist (PI)"})
+    assert blocked.status_code == 403
+    monkeypatch.delenv("SDL_DISABLE_DEMO_RESET")
+    assert client.post("/api/demo/reset", headers={"X-Role": "Scientist (PI)"}).status_code == 200

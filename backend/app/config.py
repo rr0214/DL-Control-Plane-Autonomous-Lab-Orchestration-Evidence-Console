@@ -40,6 +40,12 @@ def agent_model(agent: str) -> str:
     return os.getenv(f"SDL_MODEL_{agent.upper()}", "").strip() or os.getenv("ANTHROPIC_MODEL", "").strip() or DEFAULT_MODEL
 
 
+def demo_reset_disabled() -> bool:
+    """On a public hosted demo, set SDL_DISABLE_DEMO_RESET=1 so strangers cannot clear the example data.
+    Unset (the default), reset works as before, so local use and the tests are unchanged."""
+    return os.getenv("SDL_DISABLE_DEMO_RESET", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
 def access_password() -> str:
     """Shared password for a hosted demo. Empty (the default) means no password, so local use is unchanged."""
     return os.getenv("SDL_ACCESS_PASSWORD", "").strip()
