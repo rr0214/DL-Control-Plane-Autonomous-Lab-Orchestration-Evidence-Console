@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AUTH_REQUIRED_EVENT, apiFetch, setAccessPassword } from "@/lib/api";
+import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from "@/lib/settings";
 
 // Shows a small password screen only when the backend asks for one (SDL_ACCESS_PASSWORD is set there).
 // Locally there is no password, the first check succeeds, and the app renders as before.
@@ -57,8 +58,9 @@ export default function PasswordGate({ children }: { children: React.ReactNode }
     <main className="mx-auto flex min-h-[70vh] max-w-sm items-center px-4 py-8">
       <form onSubmit={submit} className="w-full rounded-xl bg-surface p-6 shadow-sm ring-1 ring-ink-200">
         <div className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-700">Autonomous Lab</div>
-        <h1 className="mt-1 text-lg font-semibold text-ink-900">SDL Control Plane</h1>
-        <p className="mt-1 text-sm text-ink-600">Scientist console. Enter the shared password you were given.</p>
+        <h1 className="mt-1 text-lg font-semibold text-ink-900">{PRODUCT_NAME}</h1>
+        <p className="mt-1 text-sm text-ink-600">{PRODUCT_DESCRIPTION}</p>
+        <p className="mt-3 text-sm text-ink-600">Scientist console. Enter the shared password you were given.</p>
         <label htmlFor="access-password" className="mt-4 block text-sm font-medium text-ink-700">
           Password
         </label>

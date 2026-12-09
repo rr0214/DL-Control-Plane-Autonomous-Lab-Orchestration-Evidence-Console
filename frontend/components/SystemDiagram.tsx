@@ -100,7 +100,7 @@ export default function SystemDiagram() {
   return (
     <div className="overflow-x-auto">
       <svg viewBox="0 0 1300 730" className="min-w-[960px]" role="img" aria-labelledby="sysdiag-title sysdiag-desc">
-        <title id="sysdiag-title">System architecture of the SDL Control Plane</title>
+        <title id="sysdiag-title">System architecture of the Self-Driving Lab Control Plane</title>
         <desc id="sysdiag-desc">
           A Next.js console calls a FastAPI service over HTTPS. Inside it, a LangGraph graph of seven nodes runs in a fixed
           order (scientist review, make and measure and the measurement check run inside one node), and calls three MCP tools, writes to two SQLite files, calls Claude, and sends traces to Arize Phoenix.

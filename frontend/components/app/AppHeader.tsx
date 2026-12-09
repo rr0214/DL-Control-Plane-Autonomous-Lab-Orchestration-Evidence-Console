@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeSwitch from "./ThemeSwitch";
-import { PHOENIX_TRACES_NOTE, PHOENIX_TRACES_URL, TRACES_SECTION } from "@/lib/settings";
+import {
+  PHOENIX_TRACES_NOTE,
+  PHOENIX_TRACES_URL,
+  PRODUCT_DESCRIPTION,
+  PRODUCT_NAME,
+  TRACES_SECTION,
+} from "@/lib/settings";
 import { useStore } from "@/lib/store";
 
 // Header for every scientist screen: name, chips, Architecture link, theme switch, and the two tabs.
@@ -18,7 +24,7 @@ export default function AppHeader({ tabs = true }: { tabs?: boolean }) {
           {/* Text wordmark. No logo is used. */}
           <span className="text-sm font-semibold uppercase tracking-[0.18em] text-ink-900">Autonomous Lab</span>
           <span aria-hidden className="text-ink-300">/</span>
-          <h1 className="text-lg font-semibold tracking-tight text-ink-900">SDL Control Plane</h1>
+          <h1 className="text-lg font-semibold tracking-tight text-ink-900">{PRODUCT_NAME}</h1>
           <span className="rounded-full bg-ink-900 px-2 py-0.5 text-xs font-medium text-surface">Internal</span>
           <span className="rounded-full px-2 py-0.5 text-[11px] font-medium text-ink-700 ring-1 ring-ink-300">Example data</span>
         </div>
@@ -48,6 +54,7 @@ export default function AppHeader({ tabs = true }: { tabs?: boolean }) {
           <ThemeSwitch />
         </div>
       </div>
+      <p className="mt-2 max-w-3xl text-sm text-ink-600">{PRODUCT_DESCRIPTION}</p>
       {tabs && (
         <nav aria-label="Sections" className="mt-4 flex gap-1 border-b border-ink-200">
           {[

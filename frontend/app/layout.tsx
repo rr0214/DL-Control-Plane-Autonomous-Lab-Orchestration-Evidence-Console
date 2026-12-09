@@ -8,7 +8,7 @@ import "./tokens.css"; // design tokens: the one place to change colors, fonts, 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SDL Control Plane: scientist console",
+  title: "Self-Driving Lab Control Plane: scientist console",
   description: "Autonomous Lab Orchestration & Evidence Console",
 };
 

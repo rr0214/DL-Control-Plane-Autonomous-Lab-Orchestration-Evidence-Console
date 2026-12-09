@@ -3,6 +3,11 @@
 // The prototype banner at the very top of every screen (including the password screen). Set to false to hide it.
 export const SHOW_PROTOTYPE_BANNER = true;
 
+// The product name and one-line description shown in the header and on the password screen.
+export const PRODUCT_NAME = "Self-Driving Lab Control Plane";
+export const PRODUCT_DESCRIPTION =
+  "Helps a scientist plan experiments for a self-driving lab while staying in charge. A software agent recommends where to look, safety rules block anything unsafe, risky recipes wait for a scientist, and no sample is released without a person's sign-off.";
+
 // The example scientist named in decision history lines. Example data: not a real account.
 export const EXAMPLE_SCIENTIST = "Dr. A. Chen";
 
